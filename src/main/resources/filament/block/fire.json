@@ -16,7 +16,7 @@
   },
   "itemResource": {
     "models": {
-      "default": "endfire:custom/block/fire/green_floor0"
+      "default": "endfire:custom/block/fire/end_floor0"
     }
   },
   "properties": {
