@@ -1,3 +1,11 @@
+## [1.0.3+26.2] - 2026-12-21
+
+### Changed
+
+- Port to Minecraft 26.2 with Fabric API 0.161.2 and Polymer 0.17.5.
+- Use the Modrinth-published Filament 1.6.1 release marked compatible with 26.2.
+- Update release metadata and documentation for the 26.2 series.
+
 ## [1.0.2] - 2026-12-21
 
 ### Added

@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.16.3'
     id 'maven-publish'
 }
 
@@ -15,6 +15,10 @@ repositories {
     maven { url 'https://maven.nucleoid.xyz' }
     maven { url 'https://maven.tomalbrc.de' }
     maven { url 'https://maven.blamejared.com' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeModule 'maven.modrinth', 'filament' }
+    }
 }
 
 dependencies {
@@ -24,13 +28,8 @@ dependencies {
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    implementation("de.tomalbrc:filament:${project.filament_version}") {
-        // BBIL 2.0.5's published metadata incorrectly pulls NeoForge Polymer modules.
-        // Filament already supplies the Fabric Polymer dependencies.
-        ['core', 'networking', 'resource-pack', 'resource-pack-extras', 'virtual-entity', 'autohost'].each {
-            exclude group: 'eu.pb4', module: "polymer-${it}-neo"
-        }
-    }
+    // The 26.2-compatible Filament release is published on Modrinth only.
+    implementation("maven.modrinth:filament:${project.filament_version}")
     implementation ("eu.pb4:polymer-resource-pack:${project.polymer_version}")
     implementation ("eu.pb4:polymer-autohost:${project.polymer_version}")
 }

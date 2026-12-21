@@ -24,7 +24,7 @@
     "java": ">=25",
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "filament": ">=1.4.4",
+    "filament": ">=1.6.1",
     "minecraft": "~${minecraft_version}"
   }
 }
