@@ -24,6 +24,17 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      - name: Select release JAR
+        id: artifact
+        shell: bash
+        run: |
+          mapfile -t jars < <(find build/libs -maxdepth 1 -type f -name 'endfire-*.jar' ! -name '*-sources.jar')
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected exactly one release JAR, found ${#jars[@]}"
+            exit 1
+          fi
+          echo "path=${jars[0]}" >> "$GITHUB_OUTPUT"
         
       - name: Extract latest changelog entry
         id: changelog
@@ -38,10 +49,7 @@ jobs:
       - name: Create Release and Upload Artifact
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.PAT }}
           body: ${{ steps.changelog.outputs.body }}
-          files: |
-            build/libs/endfire-*.jar
-            !build/libs/*-sources.jar
+          files: ${{ steps.artifact.outputs.path }}
           fail_on_unmatched_files: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.PAT }}
