@@ -49,7 +49,7 @@ jobs:
             *This release was automatically generated via GitHub Actions*
           loaders: '["fabric"]'
           game-versions: |-
-            26.2
+            26.3
           dependencies: |-
             [{
                 "project_id": "P7dR8mSH",

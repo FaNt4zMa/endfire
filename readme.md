@@ -28,7 +28,7 @@ Works anywhere endstone is found:
 
 ## 📋 Requirements
 
-- Minecraft 26.2.x (Java 25)
+- Minecraft 26.3.x (Java 25)
 - [Fabric API](https://modrinth.com/mod/fabric-api)
 - [Polymer](https://modrinth.com/mod/polymer)
 - [filament](https://modrinth.com/mod/filament)

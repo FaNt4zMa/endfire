@@ -15,10 +15,6 @@ repositories {
     maven { url 'https://maven.nucleoid.xyz' }
     maven { url 'https://maven.tomalbrc.de' }
     maven { url 'https://maven.blamejared.com' }
-    maven {
-        url 'https://api.modrinth.com/maven'
-        content { includeModule 'maven.modrinth', 'filament' }
-    }
 }
 
 dependencies {
@@ -28,8 +24,7 @@ dependencies {
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // The 26.2-compatible Filament release is published on Modrinth only.
-    implementation("maven.modrinth:filament:${project.filament_version}")
+    implementation("de.tomalbrc:filament:${project.filament_version}")
     implementation ("eu.pb4:polymer-resource-pack:${project.polymer_version}")
     implementation ("eu.pb4:polymer-autohost:${project.polymer_version}")
 }

@@ -1,3 +1,11 @@
+## [1.0.4+26.3] - 2026-12-21
+
+### Changed
+
+- Port to Minecraft 26.3 following Copper Fire upstream commit 1f649a9.
+- Update Fabric API to 0.160.5, Filament to 1.8.2, and Polymer to 0.18.1.
+- Update release metadata and documentation for the 26.3 series.
+
 ## [1.0.3+26.2] - 2026-12-21
 
 ### Changed
